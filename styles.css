@@ -1,0 +1,173 @@
+:root {
+  --fond: #f6f3ff;
+  --carte: #ffffff;
+  --texte: #241b45;
+  --accent: #7c5cff;
+  --bordure: #e3dcf7;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--fond);
+  color: var(--texte);
+  font: 16px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif;
+  -webkit-text-size-adjust: 100%;
+}
+
+.wrap {
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 1.2rem 1rem calc(2rem + env(safe-area-inset-bottom));
+}
+
+h1 { margin: 0; font-size: 1.6rem; }
+.sous-titre { margin: .3rem 0 0; color: #6b6188; font-size: .9rem; }
+
+.section {
+  margin: 1.6rem 0 .7rem;
+  font-size: 1.05rem;
+}
+
+.choix { display: grid; gap: .7rem; }
+
+.gros {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  min-height: 84px;
+  padding: 1rem 1.2rem;
+  border: 2px solid var(--bordure);
+  border-radius: 18px;
+  background: var(--carte);
+  color: var(--texte);
+  font-size: 1.15rem;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}
+.gros:active { transform: scale(.98); }
+.gros.selectionne { border-color: var(--accent); background: #efeaff; }
+.emoji { font-size: 2rem; line-height: 1; }
+
+form {
+  margin-top: 1rem;
+  padding: 1rem;
+  border: 2px solid var(--bordure);
+  border-radius: 18px;
+  background: var(--carte);
+}
+form h2 { margin-top: 0; }
+
+.label {
+  display: block;
+  margin: .9rem 0 .35rem;
+  font-size: .9rem;
+  font-weight: 600;
+  color: #574c78;
+}
+
+.chips { display: flex; gap: .5rem; }
+.chips label { position: relative; flex: 1; }
+.chips input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.chips span {
+  display: block;
+  padding: .85rem .3rem;
+  border: 2px solid var(--bordure);
+  border-radius: 14px;
+  text-align: center;
+  font-weight: 600;
+}
+.chips input:checked + span { background: var(--accent); border-color: var(--accent); color: #fff; }
+.chips input:focus-visible + span { outline: 3px solid #b9a7ff; outline-offset: 2px; }
+
+input[type="date"], input[type="time"], input[type="number"], input[type="text"] {
+  width: 100%;
+  min-height: 48px;
+  padding: .6rem .7rem;
+  border: 2px solid var(--bordure);
+  border-radius: 12px;
+  background: #fff;
+  color: var(--texte);
+  font: inherit;
+}
+input:focus-visible, button:focus-visible { outline: 3px solid #b9a7ff; outline-offset: 2px; }
+
+.ligne { display: grid; grid-template-columns: 1fr 1fr; gap: .7rem; }
+
+.actions { display: flex; gap: .7rem; margin-top: 1.2rem; }
+
+button.primaire, button.secondaire {
+  min-height: 52px;
+  padding: .7rem 1.1rem;
+  border-radius: 14px;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.primaire { flex: 1; border: 0; background: var(--accent); color: #fff; }
+.secondaire { border: 2px solid var(--bordure); background: #fff; color: var(--texte); }
+button:active { transform: scale(.98); }
+.large { width: 100%; }
+
+.jour {
+  margin: 1.2rem 0 .5rem;
+  font-size: .95rem;
+  color: #574c78;
+  text-transform: capitalize;
+}
+
+.entree {
+  display: flex;
+  align-items: flex-start;
+  gap: .7rem;
+  padding: .8rem;
+  margin-bottom: .5rem;
+  border: 1px solid var(--bordure);
+  border-radius: 14px;
+  background: var(--carte);
+}
+.entree .icon { font-size: 1.5rem; }
+.entree .details { flex: 1; min-width: 0; }
+.entree .titre { font-weight: 700; }
+.entree .meta { font-size: .85rem; color: #6b6188; }
+.entree .note { font-size: .85rem; font-style: italic; overflow-wrap: anywhere; }
+.entree .supprimer {
+  border: 0;
+  background: transparent;
+  color: #b0485f;
+  font-size: 1.3rem;
+  line-height: 1;
+  padding: .2rem .5rem;
+  cursor: pointer;
+}
+
+.vide { color: #6b6188; font-size: .95rem; }
+
+footer { margin-top: 1.5rem; }
+
+#toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(1rem + env(safe-area-inset-bottom));
+  transform: translate(-50%, 150%);
+  padding: .8rem 1.2rem;
+  border-radius: 999px;
+  background: #241b45;
+  color: #fff;
+  font-weight: 600;
+  opacity: 0;
+  pointer-events: none;
+  transition: transform .2s, opacity .2s;
+  z-index: 10;
+}
+#toast.visible { transform: translate(-50%, 0); opacity: 1; }

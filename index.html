@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#7c5cff">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Agathe">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="apple-touch-icon" href="./icone-192.png">
+  <link rel="icon" href="./icone-192.png">
+  <link rel="stylesheet" href="./styles.css">
+  <title>Suivi d'Agathe</title>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>Suivi d'Agathe</h1>
+      <p class="sous-titre">Tout reste sur ce téléphone, même sans internet.</p>
+    </header>
+
+    <main>
+      <h2 class="section">Que s'est-il passé ?</h2>
+      <div class="choix">
+        <button type="button" class="gros" data-type="tete"><span class="emoji">🤕</span><span>Maux de tête</span></button>
+        <button type="button" class="gros" data-type="ventre"><span class="emoji">🫃</span><span>Ventre</span></button>
+        <button type="button" class="gros" data-type="pipi"><span class="emoji">💧</span><span>Pipi au lit</span></button>
+      </div>
+
+      <form id="form" hidden>
+        <h2 id="form-title" class="section"></h2>
+
+        <div id="intensity-group">
+          <span class="label">Intensité</span>
+          <div class="chips">
+            <label><input type="radio" name="intensite" value="faible" required><span>Faible</span></label>
+            <label><input type="radio" name="intensite" value="moyen"><span>Moyen</span></label>
+            <label><input type="radio" name="intensite" value="fort"><span>Fort</span></label>
+          </div>
+        </div>
+
+        <div id="duration-group">
+          <label class="label" for="duree">Durée en minutes (facultatif)</label>
+          <input id="duree" type="number" min="1" max="1440" inputmode="numeric" placeholder="ex. 20">
+        </div>
+
+        <div class="ligne">
+          <div>
+            <label class="label" for="date">Date</label>
+            <input id="date" type="date" required>
+          </div>
+          <div>
+            <label class="label" for="time">Heure</label>
+            <input id="time" type="time" required>
+          </div>
+        </div>
+
+        <div>
+          <label class="label" for="note">Note (facultatif)</label>
+          <input id="note" type="text" maxlength="120" placeholder="ex. après l'école">
+        </div>
+
+        <div class="actions">
+          <button type="submit" class="primaire">Enregistrer</button>
+          <button type="button" id="annuler" class="secondaire">Annuler</button>
+        </div>
+      </form>
+
+      <h2 class="section">Historique</h2>
+      <div id="history"></div>
+    </main>
+
+    <footer>
+      <button type="button" id="export" class="primaire large">📊 Exporter vers Excel (CSV)</button>
+    </footer>
+  </div>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script src="./app.js" defer></script>
+</body>
+</html>
